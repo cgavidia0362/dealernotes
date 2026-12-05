@@ -711,7 +711,7 @@ const LoginView: React.FC<{
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-900 text-slate-100">
       <div className="w-full max-w-md p-6 rounded-2xl bg-slate-800 shadow-xl">
-        <h1 className="text-2xl font-semibold text-white text-center mb-6">Dealer Notes Portal</h1>
+        <h1 className="text-2xl font-semibold text-white text-center mb-6">Dealer Notes Portal <span className="text-xs font-normal align-middle">V2</span></h1>
         <form onSubmit={handle} className="space-y-4">
           <div>
             <label className="block text-sm mb-1">Email or username</label>
