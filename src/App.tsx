@@ -4941,16 +4941,21 @@ const saveUser = async () => {
     const isUUID = AUTH_USER_UUID_RE.test(id);
     if (isUUID) {
       try {
+        const headers = await adminAuthHeaders();
+        if (!headers) {
+          showToast("Please log in again.", "error");
+          return;
+        }
         const r = await fetch('/api/admin-delete-user', {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
+          headers,
           body: JSON.stringify({ id }),
         });
         const json = (await r.json().catch(() => ({} as any))) as any;
         if (!r.ok) throw new Error(json?.error || 'Failed to delete on server');
       } catch (e: any) {
-        // We still remove locally so UI is consistent, but let admin know
-        showToast(e?.message || 'Removed locally, but server delete failed', 'error');
+        showToast(e?.message || 'Could not delete user on server', 'error');
+        return;
       }
     }
 
